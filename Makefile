@@ -4,14 +4,24 @@ PORT?=8003
 local-db-install:
 	bash ./scripts/local/db_setup.sh
 
+local-db-python-log:
+	python -c "from app.core.config import get_settings; print(get_settings().POSTGRES_URL)"
+
 install:
 	poetry install
 
 run:
 	$(PY) uvicorn app.main:app --host 0.0.0.0 --port $(PORT) --reload
 
+test-health:
+	$(PY) pytest tests/unit/test_health.py
+
+test-test_metrics_router:
+	$(PY) pytest tests/unit/test_metrics_router.py
+
 test:
-	$(PY) pytest -q --cov=app --cov-report=term-missing
+	$(PY) coverage run -m pytest
+	$(PY) coverage report -m
 
 lint:
 	$(PY) python -m compileall -q app
