@@ -14,10 +14,13 @@ run:
 	$(PY) uvicorn app.main:app --host 0.0.0.0 --port $(PORT) --reload
 
 test-health:
-	$(PY) pytest tests/unit/test_health.py
+	$(PY) pytest tests/unit/test_health.py -v
 
 test-test_metrics_router:
-	$(PY) pytest tests/unit/test_metrics_router.py
+	$(PY) pytest tests/unit/test_metrics_router.py -v
+
+test-test_tenants_router:
+	$(PY) pytest tests/unit/test_tenants_router.py -v
 
 test:
 	$(PY) coverage run -m pytest
