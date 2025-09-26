@@ -1,0 +1,31 @@
+[tool.poetry]
+name = "mint-lite"
+version = "0.1.0"
+description = "MINT-Lite: FastAPI + PostgreSQL + Redis (schema-per-tenant)"
+authors = ["Jorge Alvarez <jorgehaq@gmail.com>"]
+readme = "README.md"
+packages = [{ include = "app" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.115.0"
+uvicorn = {extras = ["standard"], version = "^0.30.6"}
+pydantic = "^2.9.2"
+pydantic-settings = "^2.5.2"
+asyncpg = "^0.29.0"
+redis = "^5.0.8"
+orjson = "^3.10.7"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.3"
+pytest-asyncio = "^0.24.0"
+httpx = "^0.27.2"
+coverage = "^7.6.1"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+addopts = "-q --disable-warnings"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
