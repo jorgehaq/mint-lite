@@ -25,3 +25,10 @@ def test_users_count():
     body = r.json()
     assert body["tenant"] == "alpha"
     assert body["user_count"] == 3
+
+def test_general_metrics():
+    r = client.get("/api/v1/metrics/alpha")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["tenant"] == "alpha"
+    assert body["metrics"]["users"] == 3

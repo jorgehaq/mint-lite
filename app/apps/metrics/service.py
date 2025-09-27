@@ -19,3 +19,14 @@ class MetricsService:
             except Exception as e:
                 raise HTTPException(status_code=400, detail=f"metrics failed: {e}")
         return {"tenant": tenant, "user_count": row["c"]}
+
+    async def general_metrics(self, tenant: str) -> dict:
+        """Return general metrics for a tenant (can be expanded with more tables)."""
+        users = await self.users_count(tenant)
+        return {
+            "tenant": tenant,
+            "metrics": {
+                "users": users["user_count"]
+            }
+        }
+        return {"tenant": tenant, "metrics": {"users": users["user_count"]}}
